@@ -1,0 +1,443 @@
+@import "tailwindcss";
+
+/* ============================================
+   设计系统 — HelloAgents AI 旅行助手
+   ============================================ */
+
+/* --- Tailwind v4 主题令牌 --- */
+@theme {
+  /* 主色：蓝色系 */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* 强调色：紫色系 */
+  --color-accent-50: #faf5ff;
+  --color-accent-100: #f3e8ff;
+  --color-accent-200: #e9d5ff;
+  --color-accent-300: #d8b4fe;
+  --color-accent-400: #c084fc;
+  --color-accent-500: #a855f7;
+  --color-accent-600: #9333ea;
+  --color-accent-700: #7e22ce;
+  --color-accent-800: #6b21a8;
+  --color-accent-900: #581c87;
+
+  /* 深色表面层（替换原生 slate） */
+  --color-surface-50: #f0f0ff;
+  --color-surface-100: #e0e0f8;
+  --color-surface-200: #c0c0e8;
+  --color-surface-300: #9898c8;
+  --color-surface-400: #7070a0;
+  --color-surface-500: #333366;
+  --color-surface-600: #252550;
+  --color-surface-700: #1a1a3e;
+  --color-surface-800: #111128;
+  --color-surface-900: #0a0a1a;
+  --color-surface-950: #050512;
+
+  /* 字体 */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* --- 基础层 --- */
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #475569 transparent;
+  }
+
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  /* 自定义焦点环 */
+  *:focus-visible {
+    outline: none;
+    border-radius: 0.375rem;
+  }
+}
+
+/* --- 工具类层 --- */
+@layer utilities {
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* 品牌渐变 */
+  .bg-gradient-brand {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #6366f1 100%);
+  }
+
+  .bg-gradient-brand-subtle {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #60a5fa, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* 玻璃拟态效果 */
+  .glass {
+    background: rgba(26, 26, 62, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-light {
+    background: rgba(37, 37, 80, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* 动画延迟工具类 */
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+
+  /* 入场动画 */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-skeleton-pulse {
+    animation: skeleton-pulse 1.8s ease-in-out infinite;
+  }
+}
+
+/* ============================================
+   @keyframes 动画定义
+   ============================================ */
+
+/* 打字机光标闪烁 */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: "▊";
+  animation: blink 1s step-end infinite;
+  color: #60a5fa;
+}
+
+/* 渐变加载（骨架屏） */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #1e293b 25%, #334155 50%, #1e293b 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* 消息入场：从下方淡入 */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 卡片缩放入场 */
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 按钮脉冲发光 */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+  }
+}
+
+/* 骨架屏呼吸 */
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    background-color: #1e293b;
+  }
+  50% {
+    opacity: 0.7;
+    background-color: #334155;
+  }
+}
+
+/* 浮动动画 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ============================================
+   Vue <Transition> CSS 类
+   ============================================ */
+
+/* Transition: fade-up（单元素淡入） */
+.fade-up-enter-active {
+  transition: all 0.35s ease-out;
+}
+.fade-up-leave-active {
+  transition: all 0.2s ease-in;
+}
+.fade-up-enter-from {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.fade-up-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* TransitionGroup: message-list（消息列表交错入场） */
+.message-list-enter-active {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.message-list-leave-active {
+  transition: all 0.2s ease-in;
+  position: absolute;
+}
+.message-list-enter-from {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+}
+.message-list-move {
+  transition: transform 0.35s ease;
+}
+
+/* Transition: scale-in（卡片弹出） */
+.scale-in-enter-active {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.scale-in-leave-active {
+  transition: all 0.2s ease-in;
+}
+.scale-in-enter-from {
+  opacity: 0;
+  transform: scale(0.93);
+}
+.scale-in-leave-to {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Transition: collapse（手风琴折叠） */
+.collapse-enter-active {
+  transition: all 0.3s ease-out;
+  overflow: hidden;
+}
+.collapse-leave-active {
+  transition: all 0.25s ease-in;
+  overflow: hidden;
+}
+.collapse-enter-from {
+  max-height: 0;
+  opacity: 0;
+}
+.collapse-enter-to {
+  max-height: 2000px;
+  opacity: 1;
+}
+.collapse-leave-from {
+  max-height: 2000px;
+  opacity: 1;
+}
+.collapse-leave-to {
+  max-height: 0;
+  opacity: 0;
+}
+
+/* Transition: page-fade（页面切换） */
+.page-fade-enter-active {
+  transition: all 0.3s ease-out;
+}
+.page-fade-leave-active {
+  transition: all 0.2s ease-in;
+}
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-fade-leave-to {
+  opacity: 0;
+}
+
+/* ============================================
+   Markdown 渲染样式 (prose)
+   ============================================ */
+
+@layer base {
+  .prose-chat {
+    color: #e2e8f0;
+    line-height: 1.7;
+    word-break: break-word;
+  }
+  .prose-chat h1, .prose-chat h2, .prose-chat h3 {
+    color: #f1f5f9;
+    font-weight: 600;
+    margin-top: 1em;
+    margin-bottom: 0.5em;
+  }
+  .prose-chat h1 { font-size: 1.25em; }
+  .prose-chat h2 { font-size: 1.1em; }
+  .prose-chat h3 { font-size: 1.05em; }
+  .prose-chat p { margin-bottom: 0.5em; }
+  .prose-chat ul, .prose-chat ol {
+    padding-left: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  .prose-chat li { margin-bottom: 0.25em; }
+  .prose-chat strong { color: #f1f5f9; font-weight: 600; }
+  .prose-chat a {
+    color: #60a5fa;
+    text-decoration: underline;
+  }
+  .prose-chat a:hover {
+    color: #93c5fd;
+  }
+  .prose-chat code {
+    background: rgba(59, 130, 246, 0.15);
+    color: #93c5fd;
+    padding: 0.125em 0.375em;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+    font-family: var(--font-mono);
+  }
+  .prose-chat pre {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 0.5rem;
+    padding: 0.75em 1em;
+    overflow-x: auto;
+    margin-bottom: 0.75em;
+  }
+  .prose-chat pre code {
+    background: none;
+    color: #e2e8f0;
+    padding: 0;
+    font-size: 0.8125em;
+  }
+  .prose-chat blockquote {
+    border-left: 3px solid #6366f1;
+    padding-left: 0.75em;
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 0.5em;
+  }
+  .prose-chat hr {
+    border: none;
+    border-top: 1px solid #1e293b;
+    margin: 1em 0;
+  }
+  .prose-chat table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0.75em;
+    font-size: 0.875em;
+  }
+  .prose-chat th, .prose-chat td {
+    border: 1px solid #1e293b;
+    padding: 0.5em 0.75em;
+    text-align: left;
+  }
+  .prose-chat th {
+    background: rgba(59, 130, 246, 0.1);
+    color: #93c5fd;
+    font-weight: 600;
+  }
+
+  /* 用户消息中的 prose 样式覆盖 */
+  .prose-chat-user {
+    color: rgba(255, 255, 255, 0.95);
+  }
+  .prose-chat-user strong {
+    color: #ffffff;
+  }
+  .prose-chat-user a {
+    color: #bfdbfe;
+    text-decoration: underline;
+  }
+  .prose-chat-user code {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+  }
+}
+
+/* ============================================
+   打印导出样式
+   ============================================ */
+
+@media print {
+  body {
+    background: white !important;
+    color: #1e293b !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  /* 聊天界面在打印时隐藏 */
+  header, .chat-input-area, .scroll-to-bottom-btn {
+    display: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
